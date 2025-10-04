@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Diferença de Escopo</title>
+</head>
+<body>
+
+  <script>
+    // Variável fora do bloco
+    let numero = 10;
+    console.log("Fora do bloco, numero =", numero);
+
+    // Bloco com nova declaração
+    {
+      let numero = 20;
+      console.log("Dentro do bloco, numero =", numero);
+    }
+
+    // Valor fora do bloco permanece o mesmo
+    console.log("Fora do bloco novamente, numero =", numero);
+  </script>
+</body>
+</html>

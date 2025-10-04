@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Fila Simples</title>
+</head>
+<body>
+  <h2>Fila de Atendimento</h2>
+
+  <input type="text" id="nome" placeholder="Nome">
+  <button onclick="entrar()">Entrar na fila</button>
+  <button onclick="atender()">Atender</button>
+
+  <h3>Fila Atual</h3>
+  <ul id="fila"></ul>
+
+  <h3>Atendidos</h3>
+  <ul id="atendidos"></ul>
+
+  <script>
+    const fila = [];
+    const atendidos = [];
+
+    function formatar(ms) {
+      return new Intl.DateTimeFormat("pt-BR", {
+        hour: "2-digit", minute: "2-digit", second: "2-digit"
+      }).format(ms);
+    }
+
+    function entrar() {
+      const nome = document.getElementById("nome").value.trim();
+      if (!nome) return;
+      fila.push({ nome, entrada: Date.now() });
+      document.getElementById("nome").value = "";
+      mostrar();
+    }
+
+    function atender() {
+      if (fila.length === 0) return;
+      const pessoa = fila.shift();
+      const agora = Date.now();
+      const espera = Math.floor((agora - pessoa.entrada) / 1000);
+      atendidos.push(`${pessoa.nome} - Entrou: ${formatar(pessoa.entrada)} - Atendido: ${formatar(agora)} - Esperou: ${espera}s`);
+      mostrar();
+    }
+
+    function mostrar() {
+      document.getElementById("fila").innerHTML = fila.map(p => `<li>${p.nome} - ${formatar(p.entrada)}</li>`).join("");
+      document.getElementById("atendidos").innerHTML = atendidos.map(p => `<li>${p}</li>`).join("");
+    }
+  </script>
+</body>
+</html>

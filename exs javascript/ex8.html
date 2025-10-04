@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Operador Ternário</title>
+</head>
+<body>
+  <h1>Verificação com Operador Ternário</h1>
+
+  <script>
+    let numero = parseFloat(prompt("Digite um número:"));
+
+    let resultado = isNaN(numero)
+      ? "Valor inválido"
+      : numero > 0
+        ? "Positivo"
+        : numero < 0
+          ? "Negativo"
+          : "Zero";
+
+    console.log(resultado);
+  </script>
+</body>
+</html>

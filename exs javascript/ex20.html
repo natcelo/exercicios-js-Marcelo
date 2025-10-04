@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercícios de entrada.</title>
+</head>
+<body>
+
+  <h2>Verifique se o número é Par ou Ímpar</h2>
+  <form onsubmit="verificarParOuImpar(event)">
+    <input type="number" id="numero" required>
+    <button type="submit">Verificar</button>
+  </form>
+  <p id="resultado1"></p>
+  <script>
+    function verificarParOuImpar(e) {
+      e.preventDefault();
+      const num = parseInt(document.getElementById("numero").value);
+      const resultado = num % 2 === 0 ? "Par" : "Ímpar";
+      document.getElementById("resultado1").textContent = `O número ${num} é ${resultado}.`;
+    }
+  </script>
+
+<h2>Verifique a situação do aluno</h2>
+<form onsubmit="verificarNota(event)">
+  <input type="number" id="nota" min="0" max="10" step="0.1" required>
+  <button type="submit">Verificar</button>
+</form>
+<p id="resultado2"></p>
+<script>
+  function verificarNota(e) {
+    e.preventDefault();
+    const nota = parseFloat(document.getElementById("nota").value);
+    let situacao = nota >= 7 ? "Aprovado" : nota >= 5 ? "Recuperação" : "Reprovado";
+    document.getElementById("resultado2").textContent = `Situação: ${situacao}`;
+  }
+</script>
+
+<h2>Classifique o número</h2>
+<form onsubmit="classificarNumero(event)">
+  <input type="number" id="valor" required>
+  <button type="submit">Classificar</button>
+</form>
+<p id="resultado3"></p>
+<script>
+  function classificarNumero(e) {
+    e.preventDefault();
+    const valor = parseFloat(document.getElementById("valor").value);
+    const resultado = valor > 0 ? "Positivo" : valor < 0 ? "Negativo" : "Zero";
+    document.getElementById("resultado3").textContent = `O número é: ${resultado}`;
+  }
+</script>
+
+<h2>Tabuada de 1 a 10</h2>
+<form onsubmit="mostrarTabuada(event)">
+  <input type="number" id="tabuada" required>
+  <button type="submit">Gerar Tabuada</button>
+</form>
+<ul id="resultado4"></ul>
+<script>
+  function mostrarTabuada(e) {
+    e.preventDefault();
+    const num = parseInt(document.getElementById("tabuada").value);
+    const lista = document.getElementById("resultado4");
+    lista.innerHTML = "";
+    for (let i = 1; i <= 10; i++) {
+      const item = document.createElement("li");
+      item.textContent = `${num} x ${i} = ${num * i}`;
+      lista.appendChild(item);
+    }
+  }
+</script>
+
+<h2>Contagem Regressiva de 10 até 1</h2>
+<button onclick="contagemRegressiva()">Iniciar</button>
+<ul id="resultado5"></ul>
+<script>
+  function contagemRegressiva() {
+    let contador = 10;
+    const lista = document.getElementById("resultado5");
+    lista.innerHTML = "";
+    while (contador >= 1) {
+      const item = document.createElement("li");
+      item.textContent = contador;
+      lista.appendChild(item);
+      contador--;
+    }
+  }
+</script>
+
+</body>
+</html>

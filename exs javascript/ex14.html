@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Método em Objeto</title>
+</head>
+<body>
+  <h1>Objeto com Método</h1>
+
+  <script>
+    // Criação do objeto com método
+    const carro = {
+      marca: "Honda",
+      modelo: "Civic",
+      ano: 2023,
+      descricao: function() {
+        return `Marca: ${this.marca}, Modelo: ${this.modelo}, Ano: ${this.ano}`;
+      }
+    };
+
+    // Chamando o método e exibindo no console
+    console.log(carro.descricao());
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Nota de Aluno</title>
+</head>
+<body>
+  <h1>Verificação de Nota</h1>
+
+  <script>
+    let nota = parseFloat(prompt("Digite a nota do aluno (0 a 10):"));
+
+    if (isNaN(nota) || nota < 0 || nota > 10) {
+      console.log("Por favor, digite uma nota válida entre 0 e 10.");
+    } else if (nota >= 7) {
+      console.log("Aprovado");
+    } else if (nota >= 5) {
+      console.log("Recuperação");
+    } else {
+      console.log("Reprovado");
+    }
+  </script>
+</body>
+</html>
+

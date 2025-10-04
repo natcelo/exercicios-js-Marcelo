@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercício - Digitar Idade</title>
+</head>
+<body>
+  <h1>Informe sua idade</h1>
+
+  <label for="idadeInput">Idade:</label>
+  <input type="number" id="idadeInput" placeholder="Digite sua idade">
+  <button onclick="calcularIdade()">Calcular</button>
+
+  <script>
+    function calcularIdade() {
+      let idade = parseInt(document.getElementById("idadeInput").value);
+      if (isNaN(idade)) {
+        console.log("Por favor, digite uma idade válida.");
+        return;
+      }
+
+      let nova_idade = idade + 5;
+      console.log(`Minha idade hoje é ${idade} e daqui a 5 anos será ${nova_idade}`);
+    }
+  </script>
+</body>
+</html>

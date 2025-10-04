@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Par ou Ímpar</title>
+</head>
+<body>
+  <h1>Verificação de Número Par ou Ímpar</h1>
+
+  <script>
+    let numero = parseInt(prompt("Digite um número:"));
+
+    if (isNaN(numero)) {
+      console.log("Por favor, digite um número válido.");
+    } else if (numero % 2 === 0) {
+      console.log(`O número ${numero} é PAR.`);
+    } else {
+      console.log(`O número ${numero} é ÍMPAR.`);
+    }
+  </script>
+</body>
+</html>

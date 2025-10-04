@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Manipulação de Propriedades</title>
+</head>
+<body>
+  <h1>Manipulação de Objeto</h1>
+
+  <script>
+    // Criação do objeto livro
+    let livro = {
+      titulo: "O Senhor dos Anéis",
+      autor: "J.R.R. Tolkien"
+    };
+
+    // Adicionando dinamicamente a propriedade ano
+    livro.ano = 1954;
+
+    // Alterando o título
+    livro.titulo = "O Hobbit";
+
+    // Excluindo a propriedade autor
+    delete livro.autor;
+
+    // Mostrando o objeto atualizado no console
+    console.log("Objeto livro atualizado:", livro);
+  </script>
+</body>
+</html>

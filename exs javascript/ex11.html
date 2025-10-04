@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Percorrendo Objeto com for...in</title>
+</head>
+<body>
+
+  <script>
+    // Criação do objeto pessoa
+    let pessoa = {
+      nome: "Carlos",
+      idade: 30,
+      cidade: "Brasília"
+    };
+
+    // Percorrendo o objeto com for...in
+    for (let propriedade in pessoa) {
+      console.log(`${propriedade}: ${pessoa[propriedade]}`);
+    }
+  </script>
+</body>
+</html>

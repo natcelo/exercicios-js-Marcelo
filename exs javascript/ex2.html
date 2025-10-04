@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercício - Uso de const</title>
+</head>
+<body>
+
+  <script>
+    // a. Constante PI com tentativa de reatribuição
+    const PI = 3.14159;
+    console.log("Valor inicial de PI:", PI);
+
+    try {
+      PI = 3.14; // Isso causará erro
+    } catch (erro) {
+      console.error("Erro ao tentar reatribuir PI:", erro.message);
+      console.log("❌ Isso acontece porque constantes (const) não podem ser reatribuídas após a declaração.");
+    }
+
+    // b. Constante SemanasDoAno sem valor inicial
+    try {
+      const SemanasDoAno; // Erro: const precisa de valor na declaração
+      SemanasDoAno = 52;
+    } catch (erro) {
+      console.error("Erro ao declarar const SemanasDoAno sem valor:", erro.message);
+      console.log("❌ Isso acontece porque constantes devem ser inicializadas no momento da declaração.");
+    }
+  </script>
+</body>
+</html>
